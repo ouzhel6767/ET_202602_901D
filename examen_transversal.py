@@ -19,8 +19,6 @@ acumulador_total=0
 
 def validar_tipo(tipo):
     return len(tipo.strip()) >0
-def validar_precio(precio):
-    return precio >0
 def validar_cupos(cupos):
     return cupos >=0
 def validar_nombre(nombre):
@@ -59,25 +57,74 @@ def busqueda_precio(paquetes, oferta, p_min,p_max):
             else:
                 continue
         except ValueError:
-            print("Ingrese un número valido")
+            print("Debe ingresar valores enteros")
     while True:
         try:
             p_max = int(input("Ingrese el precio máximo para buscar: "))
-            if p_max > p_min:
+            if p_max >= p_min:
                 break
             else:
+                print("Elprecio mínimo debe ser mayor o igual a cero y menor o igual precio máximo")
                 continue
         except ValueError:
-            print("Ingrese un número valido")
+            print("Debe ingresar valores enteros")
     encontrado = False
     for i in oferta:
-        if p_min <= oferta[0] and p_max >= oferta[0] and(oferta[1] !=0):
+        if (p_min <= oferta[0] and p_max >= oferta[0]) and(oferta[1] !=0):
             print("Nombre:",paquetes[0],"|","Codigo:", paquetes[i])
             encontrado=True
     else:
         print("No hay paquetes en ese rango de precio.")
         encontrado
 
+def actualizar_precio(oferta, codigo, nuevo_precio):
+    codigo = input("Ingrese el codigo del producto a buscar: ").upper()
+    while True:
+        try:
+            nuevo_precio = int(input("Ingrese el nuevo precio: "))
+            if nuevo_precio >0:
+                break
+            else:
+                continue
+        except ValueError:
+            print("Ingrese un número entero")
+    while True:
+        for i in oferta:
+            if codigo == i in oferta:
+                
+                oferta[1] = nuevo_precio
+                print("Precio actualizado")
+                return True
+            else:
+                print("El codigo no existe.")
+                return False
+            
+        pregunta = input("¿Desea actualizar otro precio?(s/n): ").lower()
+        if pregunta == "s":
+            continue
+        else:
+            break
+
+def agregar_paquete(oferta, paquetes):
+    codigo = input("Ingrese el codigo: ")
+    nombre = input("Ingrese el nombre:")
+    tipo = input("Ingrese el tipo:")
+    precio=int(input("Ingrese el precio: "))
+    cupos=int(input("Ingrese los cupos: "))
+    paquetes.append({
+        codigo: [nombre, tipo,] 
+    })
+    oferta.append({
+        codigo:[precio, cupos]
+    })
+
+
+def buscar_codigo(diccionario,codigo):
+
+
+
+
+def eliminar_paquete(paquetes,oferta,codigo):
 
 
 
@@ -111,13 +158,13 @@ def menu_ejecutar():
         if opcion == 2:
             busqueda_precio(paquetes, oferta, p_min,p_max)
         if opcion == 3:
-            print("3")
+            actualizar_precio(oferta, codigo, nuevo_precio)
         if opcion == 4:
-            print("4")
+            agregar_paquete(oferta, paquetes)
         if opcion == 5:
             print("5")
         if opcion == 6:
-            print("Saliendo...")
+            print("Programa finalizado")
             break
 
 menu_ejecutar()
@@ -125,5 +172,3 @@ menu_ejecutar()
 
 
 
-for .........items:
-    key,value
